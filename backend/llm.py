@@ -1,5 +1,5 @@
 import os
-
+from langgraph.prebuilt import ToolNode
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 
@@ -15,3 +15,4 @@ llm = ChatOpenAI(
 
 research_tool_with_llm = llm.bind_tools(research_tool)
 
+tool_node = ToolNode(research_tool_with_llm)

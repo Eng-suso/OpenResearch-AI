@@ -1,0 +1,8 @@
+{
+  "name": "openresearch-ai",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test:api": "node --test scripts/api.test.mjs"
+  }
+}
