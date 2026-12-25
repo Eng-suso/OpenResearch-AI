@@ -171,9 +171,14 @@ export function useChat() {
 
   return {
     active, activeId, conversations: threads, current,
-    messages: (current?.messages ?? []).map((message) => ({
-      ...message, attachments: message.attachments.map((file) => ({ ...file, mime: "" })),
-    })),
+    messages: [
+      ...(current?.messages ?? []).map((message) => ({
+        ...message, attachments: message.attachments.map((file) => ({ ...file, mime: "" })),
+      })),
+      ...(current?.partial_reply ? [{
+        ...current.partial_reply, attachments: [], status: "streaming" as const,
+      }] : []),
+    ],
     loadingList: false, loadingMessages: false,
     streaming: activeStatuses.includes(current?.status ?? ""),
     streamingIds: new Set(Object.values(sessions).filter(({ status }) => activeStatuses.includes(status)).map(({ id }) => id)),

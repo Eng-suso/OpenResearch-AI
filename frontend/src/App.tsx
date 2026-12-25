@@ -141,9 +141,13 @@ export default function App() {
             onStop={chat.stop}
             onError={(text) => chat.showToast({ text })}
           />
-          <p className="disclaimer" role="status">{chat.current?.status === "queued"
-            ? "Ricerca in coda. Il motore di ricerca non ? ancora collegato."
-            : chat.current?.status === "cancelled" ? "Ricerca annullata." : ""}</p>
+          <p className="disclaimer" role="status">
+            {chat.current?.status === "queued" && "Ricerca in coda."}
+            {chat.current?.status === "running" && "Ricerca in corso."}
+            {chat.current?.status === "completed" && "Ricerca completata."}
+            {chat.current?.status === "cancelled" && "Ricerca annullata."}
+            {chat.current?.status === "failed" && "Ricerca non riuscita. Riprova o controlla i log del backend."}
+          </p>
           {chat.current?.status === "awaiting_sources" && (
             <button type="button" className="btn btn-secondary" onClick={chat.approveSources}>
               Approva {chat.current.source_ids.length} fonti

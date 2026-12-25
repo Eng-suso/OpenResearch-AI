@@ -114,16 +114,16 @@ export function MessageList({ messages, loading, onDelete, onCopy }: {
                 </div>
               </div>
             ) : (
-              <div key={m.id} className="msg assistant">
-                <Markdown text={m.content} streaming={false} />
-                <div className="msg-tools">
+              <div key={m.id} className={"msg assistant" + (m.status === "streaming" ? " streaming" : "")}>
+                <Markdown text={m.content} streaming={m.status === "streaming"} />
+                {m.status !== "streaming" && <div className="msg-tools">
                   <button type="button" className="icon-btn sm" onClick={() => onCopy(m.id)} aria-label="Copia risposta">
                     <IconCopy width={16} height={16} />
                   </button>
                   <button type="button" className="icon-btn sm" onClick={() => onDelete(m.id)} aria-label="Elimina risposta">
                     <IconTrash width={16} height={16} />
                   </button>
-                </div>
+                </div>}
               </div>
             ),
           )

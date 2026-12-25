@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const HEALTH_CHECK_INTERVAL_MS = 60_000;
+
 export function useBackendHealth() {
   const [status, setStatus] = useState<"connecting" | "online" | "offline">("connecting");
 
@@ -17,7 +19,7 @@ export function useBackendHealth() {
       } catch {
         if (!controller.signal.aborted) setStatus("offline");
       }
-      if (!controller.signal.aborted) nextCheck = setTimeout(check, 5000);
+      if (!controller.signal.aborted) nextCheck = setTimeout(check, HEALTH_CHECK_INTERVAL_MS);
     }
 
     void check();

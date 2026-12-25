@@ -1,10 +1,10 @@
 from datetime import datetime, UTC
 from time import perf_counter
 
-from langchain_core.messages import SystemMessage
+from langchain_core.messages import SystemMessage, message_chunk_to_message
 
 from backend.state import ResearchState
-from backend.llm import research_llm_with_tool
+from backend.llm import research_model
 from backend.skills.skill_loader import list_skillss
 
 skills = list_skillss([
@@ -13,10 +13,18 @@ skills = list_skillss([
 
 SYSTEM_PROMPT = "you are a scientific research assistant. \n\n" + skills
 
-def research_agent( state: ResearchState) -> dict:
+async def research_agent(state: ResearchState) -> dict:
 
-    start= perf_counter()
-    response = research_llm_with_tool.invoke([SystemMessage(content=SYSTEM_PROMPT, role="system"), *state['messages']])
+    start = perf_counter()
+    combined = None
+    async for chunk in research_model().astream([
+        SystemMessage(content=SYSTEM_PROMPT), *state["messages"],
+    ]):
+        combined = chunk if combined is None else combined + chunk
+
+    if combined is None:
+        raise ValueError("The model returned an empty stream")
+    response = message_chunk_to_message(combined)
 
     return {
         "messages": [response],
@@ -25,4 +33,3 @@ def research_agent( state: ResearchState) -> dict:
         "updated_at": datetime.now(UTC),
         "status": "running"
     }
-   

@@ -15,6 +15,7 @@ export interface SessionStatus {
   documents: ApiDocument[];
   messages: { id: string; role: "user" | "assistant"; content: string; created_at: string; attachments: ApiDocument[] }[];
   source_ids: string[];
+  partial_reply?: SessionStatus["messages"][number] | null;
 }
 
 export const sessionPath = (id: string) => `/api/sessions/${id}`;

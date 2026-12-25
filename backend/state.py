@@ -2,7 +2,7 @@ from langgraph.graph import MessagesState
 from backend.models import Paper
 from typing import Annotated, Literal
 import operator
-
+from datetime import datetime
 class ResearchState(MessagesState):
     """
     A state that holds the research papers and their metadata.
@@ -13,9 +13,9 @@ class ResearchState(MessagesState):
     llm_calls: Annotated[int, operator.add] 
     tool_calls: Annotated[int, operator.add]
     #execution timestamps
-    started_at: Annotated[float, operator.add]
-    uptaded_at: Annotated[float, operator.add]
-    finished_at: Annotated[float, operator.add]
+    started_at: datetime
+    updated_at: datetime
+    finished_at: datetime | None
     # Failure counters
     llm_failures: Annotated[int, operator.add]
     tool_failures: Annotated[int, operator.add]
